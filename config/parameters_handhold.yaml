@@ -1,0 +1,45 @@
+%YAML:1.0
+# parameters
+common:
+    image_file: "/home/feifan/dataset/project_lc/png"
+    pcd_file: "/home/feifan/dataset/project_lc/bin"
+    timestamp: "/home/feifan/dataset/project_lc"
+    result_file: "/home/feifan/dataset/project_lc"
+    segment_model: "/home/feifan/Project/DemoGraduate/models/deeplabv3.pt"
+    whether_oneframe: 1
+
+
+camera:
+    camera_matrix: !!opencv-matrix
+      rows: 3
+      cols: 3
+      dt: d
+      data: [914.031983, 0.0, 365.568997,
+             0.0, 919.706199, 275.066104,
+             0.0, 0.0, 1.0]
+    dist_coeffs:!!opencv-matrix
+      rows: 5
+      cols: 1
+      dt: d
+      data: [0.113213, -0.099768, -0.007721, -0.000163, 0]
+    fps: 10
+    img_width: 800
+    img_height: 600
+    wheter_distortion: 1
+
+
+extrinsic: !!opencv-matrix
+    rows: 4
+    cols: 4
+    dt: d
+    data: [0.0174613, -0.999656, -0.0195716, -0.00524147,
+           -0.00665602, 0.019458, -0.999789, 0.0781322,
+           0.999825, 0.0175879, -0.00631397, -0.00923878,
+           0, 0, 0, 1]
+
+
+clustering:
+    clusterTolerance: 0.5
+    minClusterSize: 18
+    maxClusterSize: 25000
+# set true if your initial_extrinsic is bad

@@ -1,0 +1,45 @@
+%YAML:1.0
+# parameters
+common:
+    image_file: "/media/feifan/Dataset/Dataset/kitti/data/2011_09_26/2011_09_26_drive_0051_sync/image_02/data"
+    pcd_file: "/media/feifan/Dataset/Dataset/kitti/data/2011_09_26/2011_09_26_drive_0051_sync/velodyne_points/data"
+    timestamp: "/media/feifan/Dataset/Dataset/kitti/data/2011_09_26/2011_09_26_drive_0051_sync/oxts"
+    result_file: "/home/feifan/Project/DemoGraduate/result"
+    segment_model: "/home/feifan/Project/DemoGraduate/models/deeplabv3.pt"
+    whether_oneframe: 0
+
+
+camera:
+    camera_matrix: !!opencv-matrix
+      rows: 3
+      cols: 3
+      dt: d
+      data: [7.215377e+02, 0.0, 6.095593e+02,
+             0.0, 7.215377e+02, 1.728540e+02,
+             0.0, 0.0, 1.0]
+    dist_coeffs:!!opencv-matrix
+      rows: 5
+      cols: 1
+      dt: d
+      data: [-0.3691481, 0.1968681, 0.001353473, 0.0005677587, -0.06770705]
+    fps: 10
+    img_width: 1242
+    img_height: 375
+    wheter_distortion: 0
+
+
+extrinsic: !!opencv-matrix
+    rows: 4
+    cols: 4
+    dt: d
+    data: [0.004070, -0.999982, -0.002598, -0.004069,
+           0.014865, 0.002698, -0.999888, -0.076316,
+           0.999888, 0.004033, 0.014872, -0.271780,
+           0, 0, 0, 1]
+
+
+clustering:
+    clusterTolerance: 0.5
+    minClusterSize: 18
+    maxClusterSize: 25000
+# set true if your initial_extrinsic is bad
